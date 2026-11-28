@@ -1,0 +1,165 @@
+[
+  {
+    "schema_version": "0.1-concept",
+    "status": "open",
+    "example_only": true,
+    "id": "example-01",
+    "type": "request",
+    "category": "engagement",
+    "title": "Klarinettenaushilfe gesucht",
+    "location": {
+      "city": "Stuttgart",
+      "country": "DE"
+    },
+    "fields": {
+      "discipline": "Klarinette",
+      "event_date": "2027-09-12",
+      "fee_eur": 250,
+      "kind": "Aushilfe"
+    },
+    "expires_at": "2027-09-11T21:59:59Z",
+    "visibility": "public",
+    "export_allowed": true,
+    "description": "Fiktives Beispiel: Ein Ensemble sucht eine Aushilfe.",
+    "audience": [],
+    "allowed_membership_types": []
+  },
+  {
+    "schema_version": "0.1-concept",
+    "example_only": true,
+    "id": "example-02",
+    "type": "offer",
+    "category": "housing",
+    "title": "WG-Zimmer zur Zwischenmiete",
+    "location": {
+      "city": "Freiburg",
+      "country": "DE"
+    },
+    "fields": {
+      "kind": "Zwischenmiete",
+      "monthly_rent_eur": 450,
+      "area_m2": 18,
+      "available_from": "2027-10-01",
+      "available_until": "2028-02-29"
+    },
+    "status": "open",
+    "visibility": "organizations",
+    "audience": [
+      "example-university-a"
+    ],
+    "export_allowed": false,
+    "expires_at": "2027-09-30T21:59:59Z",
+    "allowed_membership_types": [
+      "student",
+      "alumni"
+    ]
+  },
+  {
+    "schema_version": "0.1-concept",
+    "example_only": true,
+    "id": "example-03",
+    "type": "offer",
+    "category": "instruments",
+    "title": "B-Klarinette zu verkaufen",
+    "location": {
+      "city": "Karlsruhe",
+      "country": "DE"
+    },
+    "fields": {
+      "transaction": "Verkauf",
+      "item": "B-Klarinette",
+      "condition": "gebraucht",
+      "price_eur": 1800
+    },
+    "status": "open",
+    "visibility": "public",
+    "export_allowed": true,
+    "expires_at": "2027-10-31T22:59:59Z",
+    "audience": [],
+    "allowed_membership_types": []
+  },
+  {
+    "schema_version": "0.1-concept",
+    "status": "open",
+    "example_only": true,
+    "id": "example-04",
+    "type": "request",
+    "category": "engagement",
+    "title": "Klarinettenaushilfe gesucht",
+    "location": {
+      "city": "Stuttgart",
+      "country": "DE"
+    },
+    "fields": {
+      "discipline": "Klarinette",
+      "event_date": "2027-09-12",
+      "fee_eur": 250,
+      "kind": "Aushilfe"
+    },
+    "expires_at": "2027-09-11T21:59:59Z",
+    "visibility": "organizations",
+    "export_allowed": false,
+    "description": "Fiktiver M0-Anwendungsfall: Ein Ensemble sucht eine Aushilfe; Zugriff nur für berechtigte Mitglieder der Zielorganisationen.",
+    "audience": [
+      "example-university-a",
+      "example-university-b"
+    ],
+    "allowed_membership_types": [
+      "student",
+      "alumni"
+    ]
+  },
+  {
+    "schema_version": "0.1-concept",
+    "status": "open",
+    "example_only": true,
+    "id": "example-05",
+    "type": "request",
+    "category": "engagement",
+    "title": "Fiktive Aushilfe – nur Studierende B",
+    "location": {
+      "city": "Stuttgart",
+      "country": "DE"
+    },
+    "fields": {
+      "discipline": "Klarinette",
+      "event_date": "2027-09-12",
+      "fee_eur": 250,
+      "kind": "Aushilfe"
+    },
+    "expires_at": "2027-09-11T21:59:59Z",
+    "visibility": "organizations",
+    "export_allowed": false,
+    "description": "Fiktiver M0-Anwendungsfall: Ein Ensemble sucht eine Aushilfe; Zugriff nur für berechtigte Mitglieder der Zielorganisationen.",
+    "audience": [
+      "example-university-b"
+    ],
+    "allowed_membership_types": [
+      "student"
+    ]
+  },
+  {
+    "schema_version": "0.1-concept",
+    "example_only": true,
+    "id": "example-06",
+    "type": "offer",
+    "category": "instruments",
+    "title": "Fiktives öffentliches Angebot ohne Exportfreigabe",
+    "location": {
+      "city": "Karlsruhe",
+      "country": "DE"
+    },
+    "fields": {
+      "transaction": "Verkauf",
+      "item": "B-Klarinette",
+      "condition": "gebraucht",
+      "price_eur": 1800
+    },
+    "status": "open",
+    "visibility": "public",
+    "export_allowed": false,
+    "expires_at": "2027-10-31T22:59:59Z",
+    "audience": [],
+    "allowed_membership_types": []
+  }
+]

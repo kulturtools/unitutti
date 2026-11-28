@@ -1,0 +1,287 @@
+{
+  "status": "illustrative-only",
+  "description": "Proposed access tests, not executed tests. Each case starts with unchanged fixtures; apply overrides only to that case. Attachment operations assume a synthetic protected attachment exists. The listing-specific policy cannot override core restrictions.",
+  "as_of": "2027-08-15T12:00:00Z",
+  "core_permits_default": true,
+  "actors": [
+    {
+      "id": "student-a",
+      "roles": []
+    },
+    {
+      "id": "applicant-b",
+      "roles": []
+    },
+    {
+      "id": "student-ab",
+      "roles": []
+    },
+    {
+      "id": "student-b",
+      "roles": []
+    },
+    {
+      "id": "expired-b",
+      "roles": []
+    },
+    {
+      "id": "alumni-a",
+      "roles": []
+    },
+    {
+      "id": "anonymous",
+      "roles": []
+    },
+    {
+      "id": "unrelated",
+      "roles": []
+    },
+    {
+      "id": "moderator-a",
+      "roles": [
+        "moderator"
+      ]
+    }
+  ],
+  "memberships": [
+    {
+      "id": "m-a",
+      "account_id": "student-a",
+      "organisation": "example-university-a",
+      "type": "student",
+      "status": "active",
+      "assurance": "manual",
+      "expires_at": "2027-10-01T00:00:00Z"
+    },
+    {
+      "id": "m-b",
+      "account_id": "applicant-b",
+      "organisation": "example-university-b",
+      "type": "applicant",
+      "status": "active",
+      "assurance": "manual",
+      "expires_at": "2027-10-01T00:00:00Z"
+    },
+    {
+      "id": "m-ab-a",
+      "account_id": "student-ab",
+      "organisation": "example-university-a",
+      "type": "student",
+      "status": "active",
+      "assurance": "manual",
+      "expires_at": "2027-10-01T00:00:00Z"
+    },
+    {
+      "id": "m-ab-b",
+      "account_id": "student-ab",
+      "organisation": "example-university-b",
+      "type": "student",
+      "status": "active",
+      "assurance": "manual",
+      "expires_at": "2027-10-01T00:00:00Z"
+    },
+    {
+      "id": "m-b-student",
+      "account_id": "student-b",
+      "organisation": "example-university-b",
+      "type": "student",
+      "status": "active",
+      "assurance": "manual",
+      "expires_at": "2027-10-01T00:00:00Z"
+    },
+    {
+      "id": "m-exp",
+      "account_id": "expired-b",
+      "organisation": "example-university-b",
+      "type": "student",
+      "status": "active",
+      "assurance": "manual",
+      "expires_at": "2027-08-01T00:00:00Z"
+    },
+    {
+      "id": "m-alumni",
+      "account_id": "alumni-a",
+      "organisation": "example-university-a",
+      "type": "alumni",
+      "status": "active",
+      "assurance": "manual",
+      "expires_at": "2027-10-01T00:00:00Z"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "actor": "student-a",
+      "listing_id": "example-02",
+      "operations": [
+        "search",
+        "detail",
+        "attachment"
+      ],
+      "expected": "allow"
+    },
+    {
+      "id": "S02",
+      "actor": "applicant-b",
+      "listing_id": "example-05",
+      "operations": [
+        "search",
+        "detail",
+        "attachment",
+        "preview"
+      ],
+      "expected": "deny"
+    },
+    {
+      "id": "S03",
+      "actor": "student-ab",
+      "listing_id": "example-02",
+      "operations": [
+        "search",
+        "detail",
+        "saved_link"
+      ],
+      "expected": "deny",
+      "overrides": {
+        "m-ab-a": {
+          "status": "revoked"
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "actor": "student-ab",
+      "listing_id": "example-04",
+      "operations": [
+        "search",
+        "detail"
+      ],
+      "expected": "allow"
+    },
+    {
+      "id": "S05",
+      "actor": "anonymous",
+      "listing_id": "example-04",
+      "operations": [
+        "detail",
+        "preview",
+        "attachment"
+      ],
+      "expected": "deny"
+    },
+    {
+      "id": "S06",
+      "actor": "moderator-a",
+      "operation": "read_verification_evidence",
+      "evidence_owner": "student-a",
+      "expected": "deny"
+    },
+    {
+      "id": "S07",
+      "actor": "anonymous",
+      "listing_id": "example-06",
+      "operations": [
+        "export"
+      ],
+      "expected": "deny"
+    },
+    {
+      "id": "S08",
+      "actor": "anonymous",
+      "listing_id": "example-03",
+      "operations": [
+        "export"
+      ],
+      "expected": "allow",
+      "constraint": "Approved fields only; no private data"
+    },
+    {
+      "id": "S09",
+      "actor": "student-b",
+      "listing_id": "example-04",
+      "operations": [
+        "search",
+        "detail",
+        "attachment"
+      ],
+      "expected": "allow"
+    },
+    {
+      "id": "S10",
+      "actor": "unrelated",
+      "listing_id": "example-04",
+      "operations": [
+        "search",
+        "detail",
+        "preview",
+        "attachment"
+      ],
+      "expected": "deny"
+    },
+    {
+      "id": "S11",
+      "actor": "student-b",
+      "listing_id": "example-04",
+      "operations": [
+        "search",
+        "detail",
+        "saved_link",
+        "preview",
+        "attachment"
+      ],
+      "expected": "deny",
+      "overrides": {
+        "m-b-student": {
+          "status": "revoked"
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "actor": "expired-b",
+      "listing_id": "example-04",
+      "operations": [
+        "search",
+        "detail",
+        "saved_link"
+      ],
+      "expected": "deny"
+    },
+    {
+      "id": "S13",
+      "actor": "student-ab",
+      "listing_id": "example-04",
+      "operations": [
+        "detail"
+      ],
+      "expected": "allow",
+      "overrides": {
+        "m-ab-a": {
+          "status": "revoked"
+        }
+      }
+    },
+    {
+      "id": "S14",
+      "actor": "alumni-a",
+      "listing_id": "example-02",
+      "operations": [
+        "search",
+        "detail"
+      ],
+      "expected": "allow"
+    },
+    {
+      "id": "S15",
+      "actor": "student-b",
+      "listing_id": "example-04",
+      "operations": [
+        "search",
+        "detail",
+        "attachment"
+      ],
+      "expected": "deny",
+      "core_permits": false
+    }
+  ]
+}

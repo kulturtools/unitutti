@@ -1,0 +1,310 @@
+{
+  "schema_version": "0.1-concept",
+  "status": "illustrative-only",
+  "categories": [
+    {
+      "key": "housing",
+      "label": "Wohnen",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": true,
+          "options": [
+            "WG",
+            "Wohnung",
+            "Zwischenmiete",
+            "Wohnungsgesuch",
+            "WG-Gesuch"
+          ]
+        },
+        {
+          "key": "monthly_rent_eur",
+          "type": "number",
+          "required": false
+        },
+        {
+          "key": "available_from",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "available_until",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "area_m2",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "engagement",
+      "label": "Muggen und Engagements",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Aushilfe",
+            "Konzert",
+            "Studioproduktion",
+            "Korrepetition",
+            "Unterricht"
+          ]
+        },
+        {
+          "key": "discipline",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "event_date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "rehearsal",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "fee_eur",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "instruments",
+      "label": "Instrumente und Material",
+      "fields": [
+        {
+          "key": "transaction",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Verkauf",
+            "Gesuch",
+            "Tausch",
+            "Verleih"
+          ]
+        },
+        {
+          "key": "item",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "condition",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "price_eur",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "jobs",
+      "label": "Vakanzen und Beruf",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Vakanz",
+            "Probespiel",
+            "Casting",
+            "Audition",
+            "Musikschule",
+            "Praktikum",
+            "Lehrstelle",
+            "Theaterstelle"
+          ]
+        },
+        {
+          "key": "discipline",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "application_deadline",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "contract_type",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "application_url",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "label": "Künstlerische Projekte",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Ensemble",
+            "Theater",
+            "Film",
+            "Ausstellung",
+            "Interdisziplinär",
+            "Kammermusik",
+            "Mitwirkendensuche"
+          ]
+        },
+        {
+          "key": "skills",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "start_date",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "end_date",
+          "type": "date",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "study",
+      "label": "Unterricht und Studium",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Unterricht",
+            "Korrepetition",
+            "Tutorium",
+            "Übungspartner"
+          ]
+        },
+        {
+          "key": "discipline",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "level",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "training",
+      "label": "Weiterbildung",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Meisterkurs",
+            "Workshop",
+            "Wettbewerb",
+            "Stipendium"
+          ]
+        },
+        {
+          "key": "deadline",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "event_date",
+          "type": "date",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "resources",
+      "label": "Räume und Ressourcen",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Proberaum",
+            "Atelier",
+            "Bühne",
+            "Aufnahmeraum",
+            "Werkstatt",
+            "Ausstattung"
+          ]
+        },
+        {
+          "key": "equipment",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "available_from",
+          "type": "date",
+          "required": false
+        },
+        {
+          "key": "available_until",
+          "type": "date",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "events",
+      "label": "Veranstaltungen",
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "options": [
+            "Konzert",
+            "Ausstellung",
+            "Aufführung"
+          ]
+        },
+        {
+          "key": "event_date",
+          "type": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "mentoring",
+      "label": "Mentoring und Austausch",
+      "fields": [
+        {
+          "key": "topic",
+          "type": "text",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
